@@ -1,0 +1,19 @@
+{
+  "appId": "com.deskpet.argentina10",
+  "productName": "Argentina10DeskPet",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "src/**/*",
+    "assets/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": "portable",
+    "icon": "assets/tray-icon.png"
+  },
+  "portable": {
+    "artifactName": "Argentina10DeskPet-Portable.exe"
+  }
+}

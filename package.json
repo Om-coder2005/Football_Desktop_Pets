@@ -1,0 +1,19 @@
+{
+  "name": "argentina-deskpet",
+  "version": "1.0.0",
+  "description": "Standalone Argentina #10 Desktop Pet Engine",
+  "main": "src/main/index.js",
+  "scripts": {
+    "prep-assets": "node scripts/prep-assets.js",
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable"
+  },
+  "keywords": ["desktop-pet", "electron", "pixel-art"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "pngjs": "^7.0.0"
+  }
+}

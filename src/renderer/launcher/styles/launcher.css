@@ -1,0 +1,319 @@
+/* ============================================================
+   FOOTBALL PET LAUNCHER — RETRO 8-BIT / 16-BIT CHARACTER SELECT
+   ============================================================ */
+
+/* CSS Reset & Base Defaults */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+:root {
+    --bg-navy: #11172A;
+    --panel-cream: #F5E6C8;
+    --panel-peach: #EBCFA8;
+    --border-dark: #29251F;
+    --red-action: #E63946;
+    --red-action-dark: #B82834;
+    --gold-accent: #F2B84B;
+    --text-dark: #25221E;
+    --text-muted: #665D53;
+    --font-retro: 'Courier New', Courier, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-navy);
+    overflow: hidden;
+    font-family: var(--font-retro);
+    color: var(--text-dark);
+}
+
+/* Retro Outer Window Frame */
+#retro-frame {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-navy);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Titlebar */
+#title-bar {
+    height: 34px;
+    background-color: var(--bg-navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    -webkit-app-region: drag;
+    border-bottom: 3px solid var(--border-dark);
+}
+
+.title-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pixel-dot {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--border-dark);
+    display: inline-block;
+}
+.pixel-dot.red { background-color: var(--red-action); }
+.pixel-dot.yellow { background-color: var(--gold-accent); }
+.pixel-dot.green { background-color: #4CAF50; }
+
+.title-text {
+    color: var(--panel-cream);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-left: 6px;
+}
+
+#close-btn {
+    background-color: var(--red-action);
+    color: #FFF;
+    border: 2px solid var(--border-dark);
+    width: 22px;
+    height: 22px;
+    font-family: var(--font-retro);
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#close-btn:hover {
+    background-color: var(--red-action-dark);
+}
+
+#close-btn:active {
+    transform: translate(1px, 1px);
+}
+
+/* Main Panel Container */
+#main-panel {
+    flex: 1;
+    background-color: var(--panel-cream);
+    border: 4px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: inset 2px 2px 0px #FFF, inset -2px -2px 0px #D8C7A5;
+}
+
+/* Header Banner */
+#header-banner {
+    background-color: var(--panel-peach);
+    border-bottom: 3px solid var(--border-dark);
+    padding: 10px 14px;
+    text-align: center;
+    box-shadow: inset 0 -2px 0px rgba(0,0,0,0.05);
+}
+
+.banner-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--border-dark);
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+}
+
+.banner-subtitle {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+/* Grid Scroll Container */
+#player-grid-container {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+}
+
+/* Custom Pixel Scrollbar */
+#player-grid-container::-webkit-scrollbar {
+    width: 10px;
+}
+#player-grid-container::-webkit-scrollbar-track {
+    background: var(--panel-peach);
+    border-left: 2px solid var(--border-dark);
+}
+#player-grid-container::-webkit-scrollbar-thumb {
+    background: var(--border-dark);
+    border: 2px solid var(--panel-peach);
+}
+
+/* 2-Column Grid Layout */
+#player-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* Player Card (Retro Tile) */
+.player-card {
+    background-color: #FFFDF8;
+    border: 3px solid var(--border-dark);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--border-dark);
+    transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+/* State 1: Hover State (subtle 2px lift) */
+.player-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 0px var(--border-dark);
+    background-color: #FFFFFF;
+}
+
+.player-card:hover .select-btn {
+    background-color: var(--red-action);
+    color: #FFF;
+}
+
+/* State 2: Current Active Player State */
+.player-card.current-player {
+    border-color: var(--border-dark);
+    background-color: #FFF8EB;
+    outline: 2px solid var(--gold-accent);
+}
+
+/* Current Badge */
+.current-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background-color: var(--gold-accent);
+    color: var(--text-dark);
+    font-size: 8px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border: 1.5px solid var(--border-dark);
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+/* Sprite Frame (Primary Visual Component) */
+.sprite-frame {
+    width: 100%;
+    height: 110px;
+    background-color: var(--panel-peach);
+    border: 2px solid var(--border-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    overflow: hidden;
+    box-shadow: inset 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+.player-sprite {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Player Info Section */
+.player-info {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-meta {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.player-celebration {
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-style: italic;
+    color: #7A6F62;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Select Pet Button (Chunky Retro Action) */
+.select-btn {
+    width: 100%;
+    padding: 6px 0;
+    background-color: var(--border-dark);
+    color: var(--panel-cream);
+    border: 2px solid var(--border-dark);
+    font-family: var(--font-retro);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.select-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+}
+
+/* Footer Bar */
+#footer-bar {
+    height: 26px;
+    background-color: var(--panel-peach);
+    border-top: 3px solid var(--border-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 9px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.footer-brand {
+    letter-spacing: 0.5px;
+}
+
+.footer-active {
+    color: var(--red-action-dark);
+    letter-spacing: 0.5px;
+}

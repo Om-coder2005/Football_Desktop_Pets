@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Pet Launcher</title>
+    <link rel="stylesheet" href="styles/launcher.css">
+</head>
+<body>
+    <div id="retro-frame">
+        <!-- Compact Retro Title Bar -->
+        <div id="title-bar">
+            <div class="title-bar-left">
+                <span class="pixel-dot red"></span>
+                <span class="pixel-dot yellow"></span>
+                <span class="pixel-dot green"></span>
+                <span class="title-text">FOOTBALL PETS</span>
+            </div>
+            <button id="close-btn" title="Close Launcher">×</button>
+        </div>
+
+        <!-- Main Parchment/Cream Panel -->
+        <div id="main-panel">
+            <!-- Header Banner -->
+            <div id="header-banner">
+                <div class="banner-title">SELECT YOUR DESKTOP PET</div>
+                <div class="banner-subtitle">DESKTOP COMPANION SELECT</div>
+            </div>
+
+            <!-- Player Grid Container -->
+            <div id="player-grid-container">
+                <div id="player-grid">
+                    <!-- Player cards dynamically rendered by launcher.js -->
+                </div>
+            </div>
+
+            <!-- Retro Footer -->
+            <div id="footer-bar">
+                <span class="footer-brand">FOOTBALL PETS • DESKTOP EDITION</span>
+                <span id="active-tag" class="footer-active">ACTIVE: ARGENTINA #10</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/launcher.js"></script>
+</body>
+</html>
