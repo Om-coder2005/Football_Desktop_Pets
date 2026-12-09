@@ -1,0 +1,12 @@
+{
+  "id": "keane",
+  "name": "Roy Keane",
+  "frameCount": 80,
+  "width": 334,
+  "height": 240,
+  "characterCenterX": 167,
+  "groundY": 235,
+  "fps": 20,
+  "loop": false,
+  "scaleFactor": 0.12903225806451613
+}
