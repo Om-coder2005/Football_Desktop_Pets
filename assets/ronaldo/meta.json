@@ -1,0 +1,12 @@
+{
+  "id": "ronaldo",
+  "name": "Cristiano Ronaldo",
+  "frameCount": 80,
+  "width": 292,
+  "height": 240,
+  "characterCenterX": 146,
+  "groundY": 238,
+  "fps": 20,
+  "loop": false,
+  "scaleFactor": 0.1223865374808771
+}
