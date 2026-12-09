@@ -1,0 +1,12 @@
+{
+  "id": "drogba",
+  "name": "Didier Drogba",
+  "frameCount": 80,
+  "width": 259,
+  "height": 240,
+  "characterCenterX": 129,
+  "groundY": 238,
+  "fps": 20,
+  "loop": false,
+  "scaleFactor": 0.128686327077748
+}
