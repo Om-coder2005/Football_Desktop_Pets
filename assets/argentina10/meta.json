@@ -1,0 +1,12 @@
+{
+  "id": "argentina10",
+  "name": "Argentina #10",
+  "frameCount": 100,
+  "width": 180,
+  "height": 240,
+  "characterCenterX": 90,
+  "groundY": 237,
+  "fps": 20,
+  "loop": false,
+  "scaleFactor": 0.1275239107332625
+}
