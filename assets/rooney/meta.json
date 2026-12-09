@@ -1,0 +1,12 @@
+{
+  "id": "rooney",
+  "name": "Wayne Rooney",
+  "frameCount": 79,
+  "width": 214,
+  "height": 240,
+  "characterCenterX": 107,
+  "groundY": 228,
+  "fps": 20,
+  "loop": false,
+  "scaleFactor": 0.1646090534979424
+}
